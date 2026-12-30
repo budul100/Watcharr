@@ -31,6 +31,7 @@
 	import TopCrewList from "@/lib/content/TopCrewList.svelte";
 	import { activityRemovedHook } from "@/lib/activity/activity.js";
 	import Genres from "@/lib/content/Genres.svelte";
+	import ExternalSearchLinks from "@/lib/content/ExternalSearchLinks.svelte";
 
 	let { data } = $props();
 
@@ -211,6 +212,12 @@
 								</div>
 							{/if}
 						</div>
+
+						<ExternalSearchLinks
+							title={movie.name}
+							releaseDate={movie.releaseDate}
+							imdbId={movie.ids.imdb}
+						/>
 
 						{#if movie.providers}
 							<ProvidersList

@@ -39,6 +39,7 @@
 	import CountAsPlayModal from "@/lib/watched/CountAsPlayModal.svelte";
 	import { createSignal, type Signal } from "@/lib/util/signal.js";
 	import Genres from "@/lib/content/Genres.svelte";
+	import ExternalSearchLinks from "@/lib/content/ExternalSearchLinks.svelte";
 	import { MediaStatusShow } from "@/lib/types/mediaStatus.js";
 
 	let { data } = $props();
@@ -239,6 +240,12 @@
 								</div>
 							{/if}
 						</div>
+
+						<ExternalSearchLinks
+							title={show.name}
+							releaseDate={show.releaseDate}
+							imdbId={show.ids.imdb}
+						/>
 
 						{#if show.providers}
 							<ProvidersList
