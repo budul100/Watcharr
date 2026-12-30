@@ -1,2 +1,5 @@
+# Server scripts are not part of the image
+_Server/
+
 server/data/
 server/Makefile
