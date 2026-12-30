@@ -14,6 +14,7 @@
 	import ActivityEditor from "./ActivityEditor.svelte";
 	import ActivityIcon from "./ActivityIcon.svelte";
 	import CountBadge from "@/lib/generic/CountBadge.svelte";
+	import Icon from "@/lib/Icon.svelte";
 
 	interface Props {
 		activity: Activity[] | undefined;
@@ -24,6 +25,7 @@
 	let { activity = undefined, type, onRemoved }: Props = $props();
 
 	let clickedActivity: Activity | undefined = $state();
+	let collapsed = $state(true);
 	let groupedActivities: { [index: string]: Activity[] } = $derived(
 		getGroupedActivity(activity),
 	);
@@ -213,11 +215,18 @@
 {/if}
 
 <div class="activity">
-	<div class="title">
+	<button
+		class="title"
+		aria-expanded={!collapsed}
+		onclick={() => (collapsed = !collapsed)}
+	>
+		<Icon i="chevron" facing={collapsed ? "right" : "down"} wh={19} />
 		<h2>Activity</h2>
 		<CountBadge {count} />
-	</div>
-	{#if groupedActivities && Object.keys(groupedActivities).length > 0}
+	</button>
+	{#if collapsed}
+		<!-- Nothing to render while collapsed. -->
+	{:else if groupedActivities && Object.keys(groupedActivities).length > 0}
 		<ul>
 			{#each Object.keys(groupedActivities) as k (k)}
 				<h3>{k}</h3>
@@ -264,11 +273,21 @@
 	.activity {
 		width: 100%;
 
-		div.title {
+		button.title {
+			/* Drop the global button look, keep a plain heading row. */
+			all: unset;
+			cursor: pointer;
+			/* Space between the left edge and the chevron. */
+			margin-left: 30px;
 			display: flex;
 			flex-flow: row;
 			align-items: center;
 			gap: 10px;
+
+			/* "all: unset" removes the focus ring, so add one for keyboard users. */
+			&:focus-visible {
+				outline: 2px solid currentColor;
+			}
 		}
 
 		ul {
@@ -343,6 +362,5 @@
 	h2 {
 		font-size: 30px;
 		font-weight: bold;
-		margin-left: 30px;
 	}
 </style>

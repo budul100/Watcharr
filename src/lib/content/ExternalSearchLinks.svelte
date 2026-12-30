@@ -1,5 +1,6 @@
 <script lang="ts">
 	import tooltip from "@/lib/actions/tooltip.js";
+	import Icon from "@/lib/Icon.svelte";
 	import { store } from "@/store.svelte";
 
 	interface Props {
@@ -63,13 +64,18 @@
 				aria-label={link.label}
 				use:tooltip={{ text: link.label, pos: "bot" }}
 			>
-				<img
-					src={`https://${link.host}/favicon.ico`}
-					alt=""
-					width="20"
-					height="20"
-					referrerpolicy="no-referrer"
-				/>
+				{#if link.host === "www.imdb.com"}
+					<!-- IMDb does not serve its favicon reliably to other sites. -->
+					<Icon i="imdb" wh={20} />
+				{:else}
+					<img
+						src={`https://${link.host}/favicon.ico`}
+						alt=""
+						width="20"
+						height="20"
+						referrerpolicy="no-referrer"
+					/>
+				{/if}
 			</a>
 		{/each}
 	</div>
@@ -92,6 +98,7 @@
 		width: 36px;
 		height: 36px;
 		border-radius: 8px;
+		color: black;
 		/* Light background so that dark icons stay visible on the backdrop. */
 		background-color: rgba(255, 255, 255, 0.85);
 
