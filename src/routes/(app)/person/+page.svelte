@@ -20,6 +20,7 @@
 		type DetailInfoItem,
 	} from "@/lib/content/DetailInfo.svelte";
 	import PageTopCtr from "@/lib/content/PageTopCtr.svelte";
+	import ExternalSearchLinks from "@/lib/content/ExternalSearchLinks.svelte";
 	import { page } from "$app/state";
 	import { PersonFrom } from "./types.js";
 	import type { ComponentProps } from "svelte";
@@ -285,6 +286,8 @@
 		<PageTopCtr {posterSrc}>
 			{#snippet details()}
 				<Title title={p.name} homepage={p.homepage} voteDisabled />
+
+				<ExternalSearchLinks title={p.name} googleOnly />
 
 				<ExpandableText title="Biography" text={p.biography} />
 

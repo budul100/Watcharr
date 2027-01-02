@@ -7,9 +7,11 @@
 		title?: string;
 		releaseDate?: string;
 		imdbId?: string;
+		/** Show only the Google link, e.g. for people. */
+		googleOnly?: boolean;
 	}
 
-	let { title, releaseDate, imdbId }: Props = $props();
+	let { title, releaseDate, imdbId, googleOnly = false }: Props = $props();
 
 	// JustWatch localizes the path of its search page.
 	const justWatchPaths: Record<string, string> = {
@@ -27,7 +29,7 @@
 		const justWatchPath =
 			justWatchPaths[store.userSettings?.country ?? ""] ?? "us/search";
 
-		return [
+		const all = [
 			{
 				label: imdbId ? "Open on IMDb" : "Search IMDb",
 				host: "www.imdb.com",
@@ -36,14 +38,14 @@
 					: `https://www.imdb.com/find/?q=${nameAndYear}`,
 			},
 			{
-				label: "Search YouTube",
-				host: "www.youtube.com",
-				url: `https://www.youtube.com/results?search_query=${nameAndYear}+trailer`,
-			},
-			{
 				label: "Search JustWatch",
 				host: "www.justwatch.com",
 				url: `https://www.justwatch.com/${justWatchPath}?q=${name}`,
+			},
+			{
+				label: "Search YouTube",
+				host: "www.youtube.com",
+				url: `https://www.youtube.com/results?search_query=${nameAndYear}`,
 			},
 			{
 				label: "Search Google",
@@ -51,6 +53,10 @@
 				url: `https://www.google.com/search?q=${nameAndYear}`,
 			},
 		];
+
+		return googleOnly
+			? all.filter((link) => link.host === "www.google.com")
+			: all;
 	});
 </script>
 
